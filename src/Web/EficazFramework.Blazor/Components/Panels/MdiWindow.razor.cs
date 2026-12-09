@@ -140,13 +140,48 @@ public partial class MdiWindow: MudBlazor.MudComponentBase
 
 
     /// <summary>
-    /// CloseDialog Button Click action
+    /// Raised before the window closes. Set <see cref="MdiWindowClosingEventArgs.Cancel"/> to true to prevent it.
     /// </summary>
-    private void OnClose()
+    [Parameter] public EventCallback<MdiWindowClosingEventArgs> Closing { get; set; }
+
+    private Func<MdiWindowClosingEventArgs, Task>? _closingHandler;
+
+    /// <summary>
+    /// Registers a handler (e.g. from the hosted content, which receives this window as a cascading value)
+    /// that runs before the window closes and can cancel it. Pass null to unregister.
+    /// </summary>
+    public void SetClosingHandler(Func<MdiWindowClosingEventArgs, Task>? handler) =>
+        _closingHandler = handler;
+
+    /// <summary>
+    /// Close Button Click action
+    /// </summary>
+    private Task OnClose() => TryCloseAsync();
+
+    /// <summary>
+    /// Requests the window to close, running the closing handlers first.
+    /// </summary>
+    /// <returns>true if the window was closed; false if the close was cancelled.</returns>
+    public async Task<bool> TryCloseAsync()
     {
+        var args = new MdiWindowClosingEventArgs(this);
+
+        if (_closingHandler is not null)
+            await _closingHandler(args);
+
+        if (!args.Cancel && Closing.HasDelegate)
+            await Closing.InvokeAsync(args);
+
+        if (!args.Cancel && MdiHost.WindowClosing.HasDelegate)
+            await MdiHost.WindowClosing.InvokeAsync(args);
+
+        if (args.Cancel)
+            return false;
+
         CancelMove();
         MdiHost.SelectedApp = ApplicationInstance;
         MdiHost.CloseApplication(this);
+        return true;
     }
 
 
