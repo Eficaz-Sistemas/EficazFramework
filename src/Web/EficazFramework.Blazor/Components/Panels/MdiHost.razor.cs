@@ -67,6 +67,12 @@ public partial class MdiHost : MudComponentBase, IBrowserViewportObserver
 
 
     /// <summary>
+    /// Raised before any hosted window closes. Set <see cref="MdiWindowClosingEventArgs.Cancel"/> to true to keep it open.
+    /// </summary>
+    [Parameter] public EventCallback<MdiWindowClosingEventArgs> WindowClosing { get; set; }
+
+
+    /// <summary>
     /// Content to be rendered at Toolbar's left side.
     /// </summary>
     [Parameter] public RenderFragment? ToolbarLeftContent { get; set; }
