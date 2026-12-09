@@ -127,14 +127,14 @@ public class NumberFieldTests : BunitTest
         await input.ChangeAsync("5");
         await input.BlurAsync(new Microsoft.AspNetCore.Components.Web.FocusEventArgs());
         comp.Instance.GetState(s => s.Text).Should().Be("5");
-        Convert.ToDecimal(comp.Instance.GetState(s => s.Value)).Should().Be(5m);
+        comp.Instance.GetState(s => s.Value).Should().Be(T.CreateChecked(5m));
 
         // 5.7 => 6
         await comp.Instance.FocusAsync();
         await input.ChangeAsync($"5{comp.Instance.GetState(s => s.Culture).NumberFormat.NumberDecimalSeparator}7");
         await input.BlurAsync(new Microsoft.AspNetCore.Components.Web.FocusEventArgs());
         comp.Instance.GetState(s => s.Text).Should().Be("6");
-        Convert.ToDecimal(comp.Instance.GetState(s => s.Value)).Should().Be(6m);
+        comp.Instance.GetState(s => s.Value).Should().Be(T.CreateChecked(6m));
 
         // 5.7 => 5.7
         comp.Instance.DecimalPlaces = 1;
@@ -142,21 +142,21 @@ public class NumberFieldTests : BunitTest
         await input.ChangeAsync($"5{comp.Instance.GetState(s => s.Culture).NumberFormat.NumberDecimalSeparator}7");
         await input.BlurAsync(new Microsoft.AspNetCore.Components.Web.FocusEventArgs());
         comp.Instance.GetState(s => s.Text).Should().Be($"5{comp.Instance.GetState(s => s.Culture).NumberFormat.NumberDecimalSeparator}7");
-        Convert.ToDecimal(comp.Instance.GetState(s => s.Value)).Should().Be(5.7m);
+        comp.Instance.GetState(s => s.Value).Should().Be(T.CreateChecked(5.7m));
 
         // 5.77 => 5.8
         await comp.Instance.FocusAsync();
         await input.ChangeAsync($"5{comp.Instance.GetState(s => s.Culture).NumberFormat.NumberDecimalSeparator}77");
         await input.BlurAsync(new Microsoft.AspNetCore.Components.Web.FocusEventArgs());
         comp.Instance.GetState(s => s.Text).Should().Be($"5{comp.Instance.GetState(s => s.Culture).NumberFormat.NumberDecimalSeparator}8");
-        Convert.ToDecimal(comp.Instance.GetState(s => s.Value)).Should().Be(5.8m);
+        comp.Instance.GetState(s => s.Value).Should().Be(T.CreateChecked(5.8m));
 
         // 5,7 => 5.7
         await comp.Instance.FocusAsync();
         await input.ChangeAsync($"5{comp.Instance.GetState(s => s.Culture).NumberFormat.NumberGroupSeparator}7");
         await input.BlurAsync(new Microsoft.AspNetCore.Components.Web.FocusEventArgs());
         comp.Instance.GetState(s => s.Text).Should().Be($"57{comp.Instance.GetState(s => s.Culture).NumberFormat.NumberDecimalSeparator}0");
-        Convert.ToDecimal(comp.Instance.GetState(s => s.Value)).Should().Be(57.0m);
+        comp.Instance.GetState(s => s.Value).Should().Be(T.CreateChecked(57.0m));
     }
 
 

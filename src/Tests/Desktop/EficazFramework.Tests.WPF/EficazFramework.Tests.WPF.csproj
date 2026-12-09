@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-	<TargetFrameworks>net9.0-windows;net10.0-windows</TargetFrameworks>
+	<TargetFrameworks>net10.0-windows;net11.0-windows</TargetFrameworks>
 	<Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <Version>6.4.15</Version>
@@ -23,25 +23,37 @@
 
   <ItemGroup>
     <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
-    <PackageReference Include="coverlet.msbuild" Version="10.1.0">
+    <PackageReference Include="coverlet.msbuild" Version="10.1.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="NUnit" Version="5.0.0" />
-    <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
-    <PackageReference Include="coverlet.collector" Version="10.1.0">
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+    <PackageReference Include="coverlet.collector" Version="10.1.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
   </ItemGroup>
 	
-  <ItemGroup Condition=" '$(TargetFramework)' == 'net9.0-windows' ">
-    <PackageReference Include="XAMLTest" Version="1.3.0" />
-  </ItemGroup>
   <ItemGroup Condition=" '$(TargetFramework)' == 'net10.0-windows' ">
     <PackageReference Include="XAMLTest" Version="1.3.2" />
   </ItemGroup>
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net11.0-windows' ">
+    <PackageReference Include="XAMLTest" Version="1.3.2" />
+  </ItemGroup>
+
+  <!--
+    XAMLTest 1.3.2 só é publicado para net10.0: o host remoto (XAMLTest.exe) copiado para a saída
+    roda no runtime .NET 10 e não consegue carregar o app de testes compilado para net11.0
+    (FileNotFoundException em System.Runtime 11.0.0.0), deixando os testes travados.
+    No net11.0-windows, reescreve o runtimeconfig do host para usar o runtime 11.
+    Remover quando houver versão do XAMLTest com alvo net11.0.
+  -->
+  <Target Name="RetargetXamlTestHostToNet11" AfterTargets="CopyXamlTestExtraOutputs" Condition=" '$(TargetFramework)' == 'net11.0-windows' ">
+    <WriteLinesToFile File="$(TargetDir)XAMLTest.runtimeconfig.json" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="{ &quot;runtimeOptions&quot;: { &quot;tfm&quot;: &quot;net11.0&quot;, &quot;frameworks&quot;: [ { &quot;name&quot;: &quot;Microsoft.NETCore.App&quot;, &quot;version&quot;: &quot;11.0.0&quot; }, { &quot;name&quot;: &quot;Microsoft.WindowsDesktop.App&quot;, &quot;version&quot;: &quot;11.0.0&quot; } ], &quot;configProperties&quot;: { &quot;System.Reflection.Metadata.MetadataUpdater.IsSupported&quot;: false, &quot;System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization&quot;: false, &quot;CSWINRT_USE_WINDOWS_UI_XAML_PROJECTIONS&quot;: false } } }" />
+  </Target>
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Desktop\EficazFramework.WPF\EficazFramework.WPF.csproj" />

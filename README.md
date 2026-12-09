@@ -2,7 +2,7 @@
 
 # EficazFramework
 
-![DotNet Versions](https://img.shields.io/static/v1?label=dotnet&message=9.0%20%7C%2010.0&color=blueviolet&style=flat-square&logo=dotnet)
+![DotNet Versions](https://img.shields.io/static/v1?label=dotnet&message=10.0%20%7C%2011.0&color=blueviolet&style=flat-square&logo=dotnet)
 [![Discord](https://eficazshields.azurewebsites.net/discord/846078359498653706?color=purple&logo=discord&logoColor=white&style=flat-square)](https://discord.gg/ePvZEGBgaf)
 [![Twitter Follow](https://eficazshields.azurewebsites.net/twitter/follow/EficazCS?color=blue&label=twitter&logo=twitter&logoColor=white&style=flat-square)](https://twitter.com/EficazCS)
 
@@ -53,7 +53,8 @@
 ### Pré-Requisitos
 | Versão | Versão do .NET | Suporte |
 | :--- | :--- | :---: |
-| 6.5.x | [.NET 9](https://dotnet.microsoft.com/download/dotnet/8.0); [.NET 10](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) | :white_check_mark:|
+| 6.6.x | [.NET 10](https://dotnet.microsoft.com/download/dotnet/10.0); [.NET 11](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) | :white_check_mark:|
+| 6.5.x | [.NET 9](https://dotnet.microsoft.com/download/dotnet/9.0); [.NET 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) | :x:|
 | 6.4.x | [.NET 8](https://dotnet.microsoft.com/download/dotnet/8.0); [.NET 9](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) | :x:|
 | 6.3.x | [.NET 8](https://dotnet.microsoft.com/download/dotnet/8.0); [.NET 9](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) | :x:|
 | 6.2.x | [.NET 7](https://dotnet.microsoft.com/download/dotnet/7.0); [.NET 8](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) | :x: |

@@ -86,9 +86,16 @@ internal class Range<T> : Rules.ValidationRule<T> where T : class
     /// </summary>
     public Range(System.Linq.Expressions.Expression<Func<T, object>> propertyexpression, double minimum, double maximum) : base(propertyexpression)
     {
-        if (minimum == double.MinValue) { Minimum = decimal.MinValue; } else { Minimum = (decimal)minimum; }
-        if (maximum == double.MaxValue) { Maximum = decimal.MaxValue; } else { Maximum = (decimal)maximum; }
+        if (minimum == double.MinValue) { Minimum = decimal.MinValue; } else { Minimum = ToDecimal(minimum); }
+        if (maximum == double.MaxValue) { Maximum = decimal.MaxValue; } else { Maximum = ToDecimal(maximum); }
     }
+
+    /// <summary>
+    /// Converte double em decimal pela representação mais curta (round-trip), evitando que
+    /// a conversão exata do .NET 11+ (ex.: 1.19d → 1.18999999999999994…) altere os limites.
+    /// </summary>
+    private static decimal ToDecimal(double value) =>
+        decimal.Parse(value.ToString("R", CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture);
 
     /// <summary>
     /// Regra de validação contra valores fora do intervalo desejado.
