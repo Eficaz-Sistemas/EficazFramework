@@ -43,6 +43,18 @@
     <PackageReference Include="XAMLTest" Version="1.3.2" />
   </ItemGroup>
 
+  <!--
+    XAMLTest 1.3.2 só é publicado para net10.0: o host remoto (XAMLTest.exe) copiado para a saída
+    roda no runtime .NET 10 e não consegue carregar o app de testes compilado para net11.0
+    (FileNotFoundException em System.Runtime 11.0.0.0), deixando os testes travados.
+    No net11.0-windows, reescreve o runtimeconfig do host para usar o runtime 11.
+    Remover quando houver versão do XAMLTest com alvo net11.0.
+  -->
+  <Target Name="RetargetXamlTestHostToNet11" AfterTargets="CopyXamlTestExtraOutputs" Condition=" '$(TargetFramework)' == 'net11.0-windows' ">
+    <WriteLinesToFile File="$(TargetDir)XAMLTest.runtimeconfig.json" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="{ &quot;runtimeOptions&quot;: { &quot;tfm&quot;: &quot;net11.0&quot;, &quot;frameworks&quot;: [ { &quot;name&quot;: &quot;Microsoft.NETCore.App&quot;, &quot;version&quot;: &quot;11.0.0&quot; }, { &quot;name&quot;: &quot;Microsoft.WindowsDesktop.App&quot;, &quot;version&quot;: &quot;11.0.0&quot; } ], &quot;configProperties&quot;: { &quot;System.Reflection.Metadata.MetadataUpdater.IsSupported&quot;: false, &quot;System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization&quot;: false, &quot;CSWINRT_USE_WINDOWS_UI_XAML_PROJECTIONS&quot;: false } } }" />
+  </Target>
+
   <ItemGroup>
     <ProjectReference Include="..\..\..\Desktop\EficazFramework.WPF\EficazFramework.WPF.csproj" />
     <ProjectReference Include="..\EficazFramework.Tests.WPF.Views\EficazFramework.Tests.WPF.Views.csproj" />
