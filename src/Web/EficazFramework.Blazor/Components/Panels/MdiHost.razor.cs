@@ -88,6 +88,14 @@ public partial class MdiHost : MudComponentBase, IBrowserViewportObserver
     internal double offsetX, offsetY;
     internal double width, height;
     internal MdiWindow? _movingWindow;
+
+    // The pointer moves over the host all the time: rendering on every move (Blazor's default after an event)
+    // would redraw every hosted window. Only an actual drag or resize asks for a render.
+    private readonly Action<PointerEventArgs> _onPointerMove;
+
+    public MdiHost() =>
+        _onPointerMove = EventUtil.AsNonRenderingEventHandler<PointerEventArgs>(this, OnHeaderPointerMove);
+
     /// <summary>
     /// Ends a Drag operation for Current Application
     /// </summary>
@@ -128,6 +136,7 @@ public partial class MdiHost : MudComponentBase, IBrowserViewportObserver
         {
             SelectedApp.Blazor()!.OffsetX = (int)offsetX;
             SelectedApp.Blazor()!.OffsetY = (int)offsetY;
+            StateHasChanged();
         }
     }
 
@@ -146,6 +155,7 @@ public partial class MdiHost : MudComponentBase, IBrowserViewportObserver
         {
             SelectedApp.Blazor()!.Width = (int)width;
             SelectedApp.Blazor()!.Height = (int)height;
+            StateHasChanged();
         }
     }
 
